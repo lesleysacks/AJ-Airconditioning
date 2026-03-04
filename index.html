@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AJ Air Systems | HVAC Experts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8f9fa;color:#212529;scroll-behavior:smooth}
+
+/* NAV */
+nav{position:fixed;width:100%;top:0;background:#ffffffee;
+backdrop-filter:blur(10px);padding:18px 8%;
+display:flex;justify-content:space-between;align-items:center;
+z-index:1000;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+nav h2{color:#0077b6}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{text-decoration:none;color:#212529;font-weight:500}
+nav a:hover{color:#0077b6}
+
+/* HERO */
+.hero{height:85vh;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('C:\Users\dell\Documents\SOFTWARE\AJ AIRCON\image.jpg (1).jpg');
+background-size:cover;background-position:center;
+display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero a{background:#0077b6;color:#fff;padding:15px 40px;border-radius:30px;text-decoration:none}
+
+/* SECTIONS */
+section{padding:90px 8%}
+.section-title{text-align:center;font-size:32px;margin-bottom:40px;color:#0077b6}
+
+/* SOLUTIONS */
+.solutions{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.solution{background:#fff;padding:25px;border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,.07);text-align:center;opacity:0;transform:translateY(40px);transition:.6s}
+.solution.show{opacity:1;transform:translateY(0)}
+
+/* ESTIMATOR */
+.estimator{max-width:600px;margin:auto;background:#fff;padding:35px;
+border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.estimator input,.estimator select{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc}
+.estimator button{background:#0077b6;color:#fff;padding:12px;border:none;border-radius:25px;font-weight:600;cursor:pointer;margin-top:10px}
+.result{margin-top:15px;font-size:20px;font-weight:600;color:#0077b6}
+
+/* REVIEWS */
+.reviews iframe{width:100%;height:450px;border:none;border-radius:15px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+.brand-pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#eef7ff;border:1px solid #d8eefc;color:#024b6a;font-weight:600;margin-right:8px;margin-bottom:8px}
+.about-card{background:#fff;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.show{opacity:1;transform:translateY(0)}
+
+/* CTA */
+.cta{text-align:center;padding:60px 8%;background:#0077b6;color:#fff}
+
+/* CONTACT */
+.contact-form{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px}
+.contact-form input,.contact-form textarea{padding:12px;border:1px solid #ccc;border-radius:8px}
+.contact-form button{background:#0077b6;color:#fff;padding:12px;border:none;border-radius:25px}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;background:#212529;color:#fff}
+
+@media(max-width:768px){nav ul{display:none}.hero h1{font-size:36px}}
+
+/* mobile nav */
+.nav-toggle{display:none;background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer}
+.nav-toggle svg{width:28px;height:28px;color:#0077b6}
+@media(max-width:768px){
+  .nav-toggle{display:block}
+  nav ul{position:fixed;top:72px;right:18px;left:18px;background:#fff;padding:18px;border-radius:12px;flex-direction:column;display:none;box-shadow:0 14px 40px rgba(2,6,23,0.12)}
+  nav ul.show{display:flex}
+  nav ul li{margin:8px 0}
+}
+
+.skip-link{position:absolute;left:8px;top:8px;background:#0077b6;color:#fff;padding:8px 12px;border-radius:6px;z-index:2000;transform:translateY(-120%);transition:transform .18s}
+.skip-link:focus{transform:translateY(0)}
+
+.bg-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.map-wrap{max-width:920px;margin:18px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+.map-wrap iframe{width:100%;height:360px;border:0;display:block}
+
+/* modern interactions */
+nav ul a.active{color:#00aaff;border-bottom:2px solid rgba(0,170,255,0.16);padding-bottom:6px}
+nav.nav-hidden{transform:translateY(-110%);transition:transform .32s ease}
+.counter{display:inline-block;font-weight:800;font-size:20px;color:#0077b6;margin-right:12px}
+.stats-row{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.hero-content{max-width:880px;margin:auto}
+.btn{transition:transform .18s ease, box-shadow .18s ease}
+.btn:active{transform:translateY(-2px) scale(.997)}
+</style>
+</head>
+
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<video autoplay muted loop class="bg-video" poster="image.jpg.jpg">
+  <source src="x-large-vecteezy_3d-animation-air-conditioner-system-with-anion-ozone_9266093_x-large.mp4" type="video/mp4">
+</video>
+    
+<nav>
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="image.jpg.jpg" alt="AJ Air logo" width="52" height="52" style="border-radius:8px;object-fit:cover"/>
+    <h2 style="margin:0;color:#0077b6">AJ Air Systems</h2>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+  <ul id="navLinks">
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#estimate">Estimate</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Commercial & Residential Experts</h1>
+<a href="#estimate">Get Instant Estimate</a>
+</div>
+</section>
+
+<section id="solutions">
+<h2 class="section-title"><br> Solutions</h2>
+<div class="solutions">
+<div class="solution">Commercial HVAC Installations</div>
+<div class="solution">Residential Air Conditioning</div>
+<div class="solution">24/7 Repairs & Maintenance</div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About AJ Air Systems</h2>
+<div class="about-grid">
+  <div class="about-card fade-in" data-stagger="0">
+    <p style="color:#495057;margin-bottom:12px">AJ Air Systems delivers turnkey HVAC solutions for residential and commercial customers. Our team specialises in energy-efficient system design, professional installation and long-term maintenance plans tailored to your building and budget.</p>
+    <p style="color:#495057;margin-bottom:12px">We partner with leading manufacturers — including <strong>Daikin</strong> — to supply reliable, high-performance equipment. All installations follow industry best practices and our certified technicians ensure optimal performance and safety.</p>
+
+    <div class="stats-row" aria-hidden="false">
+      <div><span class="counter" data-target="18">0</span><div style="font-size:12px;color:#6c757d">Years Experience</div></div>
+      <div><span class="counter" data-target="850">0</span><div style="font-size:12px;color:#6c757d">Projects Completed</div></div>
+      <div><span class="counter" data-target="98">0</span><div style="font-size:12px;color:#6c757d">% Satisfied</div></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <span class="brand-pill">Daikin - Premium Partner</span>
+      <span class="brand-pill">Carrier</span>
+      <span class="brand-pill">Mitsubishi Electric</span>
+    </div>
+  </div>
+
+  <div class="about-card fade-in">
+    <h4 style="margin-top:0;color:#0077b6">Why choose AJ Air?</h4>
+    <ul style="color:#495057;margin-left:18px">
+      <li>Certified technicians and licensed installations</li>
+      <li>Transparent pricing, warranties and service plans</li>
+      <li>24/7 priority support and rapid response</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="estimate">
+<h2 class="section-title">Installation Cost Estimator</h2>
+<div class="estimator">
+<input type="number" id="size" placeholder="Room Size (m²)">
+<select id="capacity">
+<option value="9000">9000 BTU</option>
+<option value="12000">12000 BTU</option>
+<option value="18000">18000 BTU</option>
+<option value="24000">24000 BTU</option>
+</select>
+<select id="installType">
+<option value="1">Standard Installation</option>
+<option value="1.3">Complex Installation</option>
+</select>
+
+<button onclick="calculate()">Calculate</button>
+<div class="result" id="result"></div>
+
+<button onclick="sendWhatsApp()">Send Quote via WhatsApp</button>
+<button onclick="generatePDF()">Download PDF Quote</button>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Book Appointment</h2>
+<iframe src="https://calendly.com/YOUR-USERNAME/30min" width="100%" height="600" style="border:none;border-radius:15px"></iframe>
+</section>
+
+<section id="reviews">
+<h2 class="section-title">Customer Reviews</h2>
+<div class="reviews">
+<iframe src="Fake-Google-reviews-with-the-same-image.jpg"></iframe>
+</div>
+</section>
+
+<section class="cta">
+<h2>Need a Custom Commercial Quote?</h2>
+<p>Contact us for a tailored HVAC solution.</p>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+<div class="contact-form">
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<textarea rows="4" placeholder="Message"></textarea>
+<button>Send Message</button>
+</div>
+</section>
+
+<!-- Google Maps embed -->
+<div class="map-wrap" aria-hidden="false">
+  <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="AJ Air location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13273.475973946597!2d18.6873673028512!3d-33.72527332768608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dccf8d17ddd991d%3A0x407997229ac53d56!2sWild%20Plum%20St%2C%20Klipheuwel%2C%20Cape%20Town%2C%207303!5e0!3m2!1sen!2sza!4v1772653489428!5m2!1sen!2sza"></iframe>
+</div>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 8%">
+    <div style="color:#fff;font-weight:600">© 2026 AJ Air Systems</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#solutions" style="color:#fff;text-decoration:none">Solutions</a>
+      <a href="#estimate" style="color:#fff;text-decoration:none">Estimate</a>
+      <a href="#about" style="color:#fff;text-decoration:none">About</a>
+      <a href="#booking" style="color:#fff;text-decoration:none">Booking</a>
+      <a href="#contact" style="color:#fff;text-decoration:none">Contact</a>
+    </div>
+    <div style="color:#cbd5e1">Call: +27 84 325 2262</div>
+  </div>
+</footer>
+
+<script>
+let finalAmount=0;
+
+function calculate(){
+let size=document.getElementById("size").value;
+let capacity=document.getElementById("capacity").value;
+let install=document.getElementById("installType").value;
+
+if(size===""){document.getElementById("result").innerText="Enter room size";return;}
+
+let base=(capacity/10)*size;
+finalAmount=Math.round(base*install);
+
+document.getElementById("result").innerText="Estimated Cost: R"+finalAmount.toLocaleString();
+}
+
+function sendWhatsApp(){
+if(finalAmount===0){alert("Please calculate estimate first");return;}
+let message="Hi, I received an estimate of R"+finalAmount+" for AC installation. I would like to proceed.";
+let url="https://wa.me/27843252262?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+function generatePDF(){
+if(finalAmount===0){alert("Please calculate estimate first");return;}
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+doc.text("AJ Air Systems - Quote", 20, 20);
+doc.text("Estimated Installation Cost: R"+finalAmount, 20, 40);
+doc.save("HVAC-Quote.pdf");
+}
+
+/* Modern interactions: scroll reveal, counters, scrollspy, navbar hide and parallax */
+const revealEls = document.querySelectorAll('.solution, .fade-in');
+function revealOnScroll(){
+  revealEls.forEach((el, idx)=>{
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.85){
+      // stagger via data attribute or index
+      const stagger = Number(el.dataset.stagger || idx) * 70;
+      el.style.transitionDelay = `${stagger}ms`;
+      el.classList.add('show');
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', ()=>{ revealOnScroll(); initScrollSpy(); });
+
+// Animated counters
+function animateCounters(){
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(c=>{
+    if(c.dataset.animated) return;
+    const rect = c.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.9){
+      c.dataset.animated = '1';
+      const target = +c.dataset.target;
+      const duration = 1400;
+      const start = performance.now();
+      const step = (now)=>{
+        const progress = Math.min((now - start)/duration, 1);
+        c.innerText = Math.floor(progress * target).toLocaleString();
+        if(progress < 1) requestAnimationFrame(step);
+        else c.innerText = target.toLocaleString();
+      };
+      requestAnimationFrame(step);
+    }
+  });
+}
+window.addEventListener('scroll', animateCounters);
+window.addEventListener('load', animateCounters);
+
+// ScrollSpy / Active nav link
+function initScrollSpy(){
+  const navLinks = document.querySelectorAll('nav ul li a');
+  const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(!en.target.id) return;
+      const id = `#${en.target.id}`;
+      const link = document.querySelector(`nav ul li a[href="${id}"]`);
+      if(en.isIntersecting){ navLinks.forEach(l=>l.classList.remove('active')); if(link) link.classList.add('active'); }
+    });
+  },{threshold:0.45});
+  sections.forEach(s=>obs.observe(s));
+}
+
+// Navbar show/hide on scroll
+let lastScroll = window.scrollY || 0; const navEl = document.querySelector('nav');
+window.addEventListener('scroll', ()=>{
+  const cur = window.scrollY || 0;
+  if(cur > lastScroll && cur > 120){ navEl.classList.add('nav-hidden'); }
+  else { navEl.classList.remove('nav-hidden'); }
+  lastScroll = cur;
+});
+
+// Hero subtle parallax on mouse move
+const hero = document.querySelector('.hero');
+const bg = document.querySelector('.bg-video');
+if(hero && bg){
+  hero.addEventListener('mousemove', (e)=>{
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    bg.style.transform = `translate(${x * 6}px, ${y * 6}px) scale(1.02)`;
+  });
+  hero.addEventListener('mouseleave', ()=>{ bg.style.transform = 'translate(0,0) scale(1)'; });
+}
+
+// Smooth scrolling for nav clicks (improves browser default)
+document.querySelectorAll('nav ul li a').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault(); const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* Mobile nav toggle behavior */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+if(navToggle && navLinks){
+  navToggle.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('show');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // close when link clicked
+  navLinks.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=>{ navLinks.classList.remove('show'); navToggle.setAttribute('aria-expanded','false'); }));
+  // close on outside click
+  document.addEventListener('click', (e)=>{
+    if(!navLinks.contains(e.target) && !navToggle.contains(e.target)){
+      navLinks.classList.remove('show'); navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
